@@ -3,10 +3,16 @@
    the edges, then a fixed light/shade gradient and end caps go on top.
    roll(turns) only redraws when the turn value changes. */
 (function () {
+  // v08: on a phone reload the skin comes from the cache and reports complete before it is decoded;
+  // drawing it then gives an empty copy (the rolls showed only their shading). So the rolls draw
+  // nothing until the skin has loaded AND decoded, and then rebuild their copy of it.
   const skin = new Image();
-  skin.decoding = 'async';
+  let skinOK = false;
+  const loaded = new Promise(r => { skin.onload = r; skin.onerror = r; });
   skin.src = 'img/roller-skin.webp';
-  const ready = skin.decode ? skin.decode().catch(() => {}) : new Promise(r => (skin.onload = r));
+  const ready = (skin.complete ? Promise.resolve() : loaded)
+    .then(() => (skin.decode ? skin.decode().catch(() => {}) : 0))
+    .then(() => { skinOK = !!skin.naturalWidth; });
   const all = new Set();
 
   class Roller {
@@ -35,7 +41,7 @@
     }
     roll(turn) { this.turn = turn; this.draw(); }
     draw() {
-      if (!skin.complete || !skin.naturalWidth) return;
+      if (!skinOK) return;
       const t = ((this.turn % 1) + 1) % 1;
       const key = Math.round(t * 2000);
       if (key === this.drawn) return;
@@ -111,7 +117,9 @@
       }
     }
   }
-  ready.then(() => all.forEach(r => { r.drawn = null; r.draw(); }));
+  ready.then(() => all.forEach(r => { r.pre = null; r.drawn = null; r.draw(); }));
+  // iOS can drop a canvas's pixels when the page is restored from the back/forward cache: draw again
+  addEventListener('pageshow', e => { if (e.persisted) all.forEach(r => { r.pre = null; r.drawn = null; r.draw(); }); });
   window.Roller = Roller;
   window.rollerReady = ready;
 })();

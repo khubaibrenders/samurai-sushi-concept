@@ -182,9 +182,15 @@
   const dusk = $('#dusk'), inkCv = $('.inkzone', dusk), inkCx = inkCv.getContext('2d');
   const zoneDay = $('.zone.day'), zoneNight = $('.zone.night');
   const maskCv = document.createElement('canvas'), maskCx = maskCv.getContext('2d');
-  const washi = new Image(); washi.src = 'img/washi.webp'; let paperPat = null;
-  washi.decode && washi.decode().then(() => { lastP = -1; }).catch(() => {});
-  let iw = 0, ih = 0, noise = null, inkImg = null, lastP = -1, cw = 0, ch = 0;
+  // v08: WebKit (every iPhone browser) throws if a pattern is made from an image that isn't decoded yet,
+  // so the paper pattern waits for load + decode, like the rollers' skin
+  const washi = new Image(); let paperPat = null, washiOK = false;
+  const washiLoaded = new Promise(r => { washi.onload = r; washi.onerror = r; });
+  washi.src = 'img/washi.webp';
+  (washi.complete ? Promise.resolve() : washiLoaded)
+    .then(() => (washi.decode ? washi.decode().catch(() => {}) : 0))
+    .then(() => { washiOK = !!washi.naturalWidth; paperPat = null; lastP = -1; if (typeof drawInk === 'function' && noise) drawInk(lastInkP); });
+  let iw = 0, ih = 0, noise = null, inkImg = null, lastP = -1, cw = 0, ch = 0, lastInkP = 0.62;
   function inkSize() {
     const w = Math.max(2, Math.round(dusk.offsetWidth / 3)), h = Math.max(2, Math.round(dusk.offsetHeight / 3));   // mask at 1/3 res: the edge is soft anyway
     const d = Math.min(devicePixelRatio || 1, 2);
@@ -205,6 +211,7 @@
   }
   // p = 0: only the right edge is ink (it joins the night sheet); p = 1: the whole zone is ink
   function drawInk(p) {
+    lastInkP = p;
     p = Math.round(p * 400) / 400;
     if (p === lastP || !noise) return; lastP = p;
     const d = inkImg.data, t = 0.12 + p * 1.25;
@@ -225,8 +232,8 @@
     c.drawImage(maskCv, 0.5, 0.5, iw - 1, ih - 1, 0, 0, cw, ch);   // sample inside the mask so its borders don't fade to night
     // a faint wet edge: ink soaking into the paper just ahead of the front
     c.globalCompositeOperation = 'source-in';
-    if (washi.complete && washi.naturalWidth) {
-      if (!paperPat) paperPat = c.createPattern(washi, 'repeat');
+    if (washiOK && !paperPat) { try { paperPat = c.createPattern(washi, 'repeat'); } catch (e) { paperPat = null; } }
+    if (paperPat) {
       const k = 512 / washi.naturalWidth * (cw / dusk.offsetWidth), ox = -((horiz ? duskL : 0) % 512) * (cw / dusk.offsetWidth);
       const oy = horiz ? 0 : -((dusk.offsetTop) % 512) * (cw / dusk.offsetWidth);   // phones: align with the page's paper
       paperPat.setTransform(new DOMMatrix([k, 0, 0, k, ox, oy]));
