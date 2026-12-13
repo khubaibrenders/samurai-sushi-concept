@@ -455,4 +455,4 @@ html.intro-done .intro-feet,html.intro-done .intro-seal,html.intro-done .open-bt
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* shared preview: say plainly on the first screen that this is a concept, not the restaurant's site */
-.intro-concept{margin-top:3vh;font:italic 400 max(12px,1.5vh)/1.4 var(--serif);letter-spacing:.02em;text-shadow:0 .2vh .8vh #0008;opacity:.92}
+.intro-concept{max-width:calc(2 * var(--rw) - 3vh);margin:3vh auto 0;font:italic 400 max(12px,1.5vh)/1.4 var(--serif);letter-spacing:.02em;text-shadow:0 .2vh .8vh #0008;opacity:.92}
