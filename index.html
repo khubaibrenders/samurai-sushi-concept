@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-tone="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samurai Sushi · Sushi. Elevated.</title>
+<meta name="claude:search" content="Concept homepage for a Japanese sushi restaurant told as one long hand scroll: a red lacquer scroll rolls open across the whole page, then the paper travels sideways past a hinoki sushi counter with tanzaku menu strips, special rolls written on the scroll, ink spreading into evening, a lantern-lit ramen counter, a night bar with hanging-scroll drink menus and gold waves, and an illustrated woodblock-style map of the five North Jersey locations.">
+<meta name="description" content="Samurai Sushi, New Jersey: traditional and innovative sushi, fresh sashimi, specialty rolls, ramen, teriyaki and handcrafted cocktails, for dining in, pickup or delivery.">
+<meta name="theme-color" content="#B5121B">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/samurai-crest-red.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ebgaramond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/shippori-b1-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/roller-skin.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#menu-open" data-open-menu>Skip to the menu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- chōchin: ribbed paper lantern with lacquer caps and the crest -->
+    <symbol id="chochin" viewBox="0 0 60 92">
+      <path d="M30 0v8" stroke="#2a1a10" stroke-width="1.4"/>
+      <rect x="17" y="8" width="26" height="8" rx="2" fill="#1d1410"/><rect x="17" y="8" width="26" height="2" fill="#c9a35b" opacity=".8"/>
+      <path d="M17 16 C4 30 4 64 17 78 H43 C56 64 56 30 43 16Z" fill="#c8341f"/>
+      <path d="M17 16 C4 30 4 64 17 78 H43 C56 64 56 30 43 16Z" fill="url(#lanternShade)"/>
+      <g stroke="#7a1a10" stroke-width=".9" opacity=".55" fill="none"><path d="M12 24h36M8.5 32h43M7 40h46M6.5 48h47M7 56h46M8.5 64h43M12 72h36"/></g>
+      <circle cx="30" cy="47" r="11" fill="#f3e6cc"/><image href="img/samurai-crest-red.svg" x="21" y="38" width="18" height="18"/>
+      <rect x="17" y="78" width="26" height="8" rx="2" fill="#1d1410"/><rect x="17" y="84" width="26" height="2" fill="#c9a35b" opacity=".8"/>
+      <path d="M30 86v6" stroke="#2a1a10" stroke-width="1.6"/>
+    </symbol>
+    <radialGradient id="lanternShade" cx=".4" cy=".42" r=".7"><stop offset="0" stop-color="#ffd38a" stop-opacity=".75"/><stop offset=".55" stop-color="#ff8a4a" stop-opacity=".15"/><stop offset="1" stop-color="#3a0a05" stop-opacity=".55"/></radialGradient>
+    <!-- noren: three indigo panels on a rod, crest on the middle one -->
+    <symbol id="noren" viewBox="0 0 240 130">
+      <rect x="0" y="0" width="240" height="7" rx="3" fill="#3a2418"/>
+      <g fill="#1f2e44"><path d="M6 7h72v118q-36 6-72 0Z"/><path d="M84 7h72v118q-36 6-72 0Z"/><path d="M162 7h72v118q-36 6-72 0Z"/></g>
+      <g fill="none" stroke="#0f1826" stroke-width="1.2" opacity=".7"><path d="M6 20h72M84 20h72M162 20h72"/></g>
+      <circle cx="120" cy="62" r="24" fill="#f3e6cc"/><image href="img/samurai-crest-red.svg" x="100" y="42" width="40" height="40"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ the rollers: one pair, sealed at load, rolled apart to the page's two edges ============ -->
+<div id="rig" class="rig" aria-hidden="true">
+  <div class="intro-feet">
+    <img class="foot-wave l" src="img/foot-wave.webp" alt="">
+    <img class="foot-wave r" src="img/foot-wave.webp" alt="">
+  </div>
+  <div class="roller l"><canvas></canvas></div>
+  <div class="roller r"><canvas></canvas></div>
+  <div class="intro-seal">
+    <img class="wax" src="img/samurai-crest-white.svg" alt="">
+    <p class="intro-tag">Sushi. Elevated.</p>
+    <p class="intro-hint"><span class="mouse"></span>Scroll to open</p>
+    <p class="intro-concept">Concept preview prepared for Samurai Sushi · not the official website</p>
+  </div>
+</div>
+<button id="open-btn" class="open-btn" type="button">Open the scroll</button>
+
+<!-- ============ fixed frame: nav on the top border, chapter + progress on the bottom border ============ -->
+<header class="frame-top">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#hero" data-jump="hero" aria-label="Samurai Sushi, back to start">
+      <img class="lg-d" src="img/samurai-logo-horizontal-black.svg" alt="Samurai Sushi">
+      <img class="lg-n" src="img/samurai-logo-horizontal-white.svg" alt="">
+    </a>
+    <ul class="links">
+      <li><a href="#counter" data-jump="counter">Sushi</a></li>
+      <li><a href="#kitchen" data-jump="kitchen">Kitchen</a></li>
+      <li><a href="#bar" data-jump="bar">Bar</a></li>
+      <li><a href="#visit" data-jump="visit">Locations</a></li>
+    </ul>
+    <button class="hanko-btn small" type="button" data-open-menu id="menu-open"><span class="seal"><img src="img/samurai-crest-white.svg" alt=""></span><span class="t">Menu</span></button>
+  </nav>
+</header>
+<footer class="frame-bot">
+  <div class="bot-row">
+    <p class="chapter"><b class="chap-jp">寿司</b><span class="chap-en">Welcome</span></p>
+    <div class="rod" aria-hidden="true"><i></i></div>
+    <p class="hint">Scroll <span aria-hidden="true">→</span></p>
+  </div>
+</footer>
+
+<!-- ============ the scroll ============ -->
+<main id="journey" class="journey">
+ <div class="stage">
+  <div class="paper" id="paper">
+   <div class="track" id="track">
+    <i class="zone day" aria-hidden="true"></i><i class="zone night" aria-hidden="true"></i>
+    <i class="edge top" aria-hidden="true"></i><i class="edge bot" aria-hidden="true"></i>
+
+    <!-- ================= WELCOME (2 panels) ================= -->
+    <section class="chap hero" id="hero" data-chapter="寿司|Welcome" aria-label="Welcome">
+      <div class="pn p-title">
+        <div class="ttl">
+          <p class="vjp ink-v" aria-hidden="true">寿司</p>
+          <div>
+            <p class="eyebrow">Samurai Sushi · New Jersey</p>
+            <h1 class="ink">Sushi.<br>Elevated.</h1>
+            <p class="lede fade">Traditional and innovative sushi, fresh sashimi, special rolls, ramen, teriyaki and handcrafted cocktails, for dining in, pickup or delivery.</p>
+            <div class="ctas fade">
+              <button class="hanko-btn" type="button" data-open-menu><span class="seal"><img src="img/samurai-crest-white.svg" alt=""></span><span class="t">Open the menu</span></button>
+              <a class="line-link" href="#visit" data-jump="visit">Find your Samurai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pn p-scene">
+        <div class="scene">
+          <img class="art plum" src="img/plum.webp" alt="" data-par=".9">
+          <img class="art mist" src="img/mist-1.webp" alt="" data-par=".82" style="left:-10%;top:30%;width:120%">
+          <div class="board geta wide" style="--x:50%;--y:66%;--w:96%">
+            <img class="wood" src="img/geta-hinoki-wide.webp" alt="">
+            <img class="food" src="img/c4-combo.webp" alt="Sushi and sashimi combo, 20 pieces" style="--fx:50%;--fw:86%;--fb:58%">
+          </div>
+          <p class="cap fade" style="--cy:80%">Sushi &amp; Sashimi Combo <small>20 pc</small> <span class="pr">65</span></p>
+          <span class="stamp hanko-mark" style="left:9%;top:calc(var(--band) + 8 * var(--u))" aria-hidden="true"><img src="img/samurai-crest-white.svg" alt=""></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE SUSHI COUNTER (4 panels) ================= -->
+    <section class="chap counter" id="counter" data-chapter="板前|The sushi counter" aria-label="The sushi counter">
+      <div class="pn p-title">
+        <div class="ttl">
+          <p class="vjp ink-v" aria-hidden="true">板前</p>
+          <div>
+            <p class="eyebrow">Chapter one · The sushi counter</p>
+            <h2 class="ink">Seventeen cuts,<br>two pieces each.</h2>
+            <p class="lede fade">From tuna and king salmon to chu-toro, o-toro and ikura. Choose a strip on the wall; every price is the Newark menu.</p>
+          </div>
+        </div>
+        <img class="art fish" src="img/fish.webp" alt="Hiroshige, horse mackerel and prawns (public domain)" data-par=".92">
+      </div>
+      <div class="pn p-scene">
+        <div class="scene nigiri" id="nigiri">
+          <div class="board geta" style="--x:57%;--y:60%;--w:80%">
+            <img class="wood" src="img/geta-hinoki.webp" alt="">
+            <img class="food" data-k="O-toro" src="img/c4-otoro.webp" alt="O-toro nigiri" style="--fx:20%;--fw:27%;--fb:60%">
+            <img class="food" data-k="Ikura" src="img/c4-ikura.webp" alt="Ikura gunkan" style="--fx:50%;--fw:20%;--fb:60%">
+            <img class="food" data-k="Hamachi" src="img/c4-hamachi.webp" alt="Hamachi nigiri" style="--fx:80%;--fw:28%;--fb:60%">
+          </div>
+          <div class="pick-card" aria-live="polite"><p class="pk-jp" aria-hidden="true">大トロ</p><p class="pk-n">O-toro <span class="pr">15</span></p><p class="pk-d">fatty tuna · 2 pieces</p></div>
+        </div>
+      </div>
+      <div class="pn pn2 p-tanzaku">
+        <div class="tz-head"><p class="eyebrow">Sushi / Sashimi · 2 pc</p><button class="line-link small" type="button" data-open-menu data-cat="Sushi / Sashimi">The whole menu</button></div>
+        <ul class="tz-wall" aria-label="Sushi and sashimi, choose one"></ul>
+      </div>
+    </section>
+
+    <!-- ================= SPECIAL ROLLS (3 panels) ================= -->
+    <section class="chap rolls" id="rolls" data-chapter="巻物|Special rolls" aria-label="Special rolls">
+      <div class="pn pn2 p-scene">
+        <div class="scene">
+          <img class="art mist" src="img/mist-2.webp" alt="" data-par=".85" style="left:4%;top:9%;width:80%">
+          <div class="board counter-board" style="--x:50%;--y:63%;--w:104%">
+            <img class="wood" src="img/counter-hinoki.webp" alt="">
+            <img class="food" src="img/c4-samurai-roll.webp" alt="Samurai roll" style="--fx:18%;--fw:30%;--fb:72%">
+            <img class="food" src="img/c4-rainbow-roll.webp" alt="Rainbow roll" style="--fx:50%;--fw:30%;--fb:70%">
+            <img class="food" src="img/c4-royalty-roll.webp" alt="Royalty roll" style="--fx:82%;--fw:29%;--fb:71%">
+          </div>
+          <p class="cap on-wood" style="--cx:18%;--cy:76%">Samurai Roll <span class="pr">17</span></p>
+          <p class="cap on-wood" style="--cx:50%;--cy:76%">Rainbow Roll <span class="pr">17</span></p>
+          <p class="cap on-wood" style="--cx:82%;--cy:76%">Royalty Roll <span class="pr">26</span></p>
+        </div>
+      </div>
+      <div class="pn p-written">
+        <div class="ws">
+          <div class="ws-head"><p class="vjp small ink-v" aria-hidden="true">巻物</p><div><p class="eyebrow">Special rolls · raw</p><h2 class="ink small">Twenty-five<br>special rolls.</h2></div></div>
+          <ol class="ws-list" data-menu="Special Rolls · Raw" data-n="8"></ol>
+          <button class="line-link small" type="button" data-open-menu data-cat="Special Rolls · Raw">All 25 special rolls</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVENING: ink spreads across the paper (1 panel) ================= -->
+    <section class="chap dusk" id="dusk" data-chapter="日暮れ|Evening" aria-label="Evening">
+      <canvas class="inkzone" aria-hidden="true"></canvas>
+      <i class="edge n top fadein" aria-hidden="true"></i><i class="edge n bot fadein" aria-hidden="true"></i>
+      <p class="dusk-jp" aria-hidden="true">日暮れ</p>
+    </section>
+
+    <!-- ================= THE KITCHEN (4 panels) ================= -->
+    <section class="chap kitchen night" id="kitchen" data-chapter="厨房|From the kitchen" aria-label="From the kitchen">
+      <i class="edge n top" aria-hidden="true"></i><i class="edge n bot" aria-hidden="true"></i>
+      <div class="pn p-title">
+        <div class="ttl">
+          <p class="vjp ink-v" aria-hidden="true">厨房</p>
+          <div>
+            <p class="eyebrow">Chapter two · From the kitchen</p>
+            <h2 class="ink">Ramen, teriyaki,<br>rice bowls.</h2>
+            <p class="lede fade">Pork, miso and chicken broths at the counter; steak, salmon and tofu teriyaki; unagi and uni-ikura don.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pn pn2 p-scene">
+        <div class="scene ramen">
+          <div class="wall"></div>
+          <svg class="noren" aria-hidden="true"><use href="#noren"/></svg>
+          <span class="lantern l1" aria-hidden="true"><i class="glow"></i><svg><use href="#chochin"/></svg></span>
+          <span class="lantern l2" aria-hidden="true"><i class="glow"></i><svg><use href="#chochin"/></svg></span>
+          <ul class="wall-tags" data-menu="Ramen" aria-label="Ramen"></ul>
+          <div class="board counter-board" style="--x:50%;--y:70%;--w:108%">
+            <img class="wood" src="img/counter-hinoki.webp" alt="">
+            <span class="steam s1" style="--sx:22%"></span><span class="steam s2" style="--sx:48%"></span><span class="steam s3" style="--sx:74%"></span>
+            <img class="food" src="img/c5-tonkotsu.webp" alt="Tonkotsu ramen" style="--fx:24%;--fw:22%;--fb:72%">
+            <img class="food" src="img/c5-miso-seafood.webp" alt="Miso seafood ramen" style="--fx:50%;--fw:22%;--fb:72%">
+            <img class="food" src="img/c5-chicken-ramen.webp" alt="Chicken ramen" style="--fx:76%;--fw:22%;--fb:72%">
+          </div>
+          <p class="cap on-wood" style="--cx:24%;--cy:83%">Tonkotsu <span class="pr">17</span></p>
+          <p class="cap on-wood" style="--cx:50%;--cy:83%">Miso Seafood <span class="pr">22</span></p>
+          <p class="cap on-wood" style="--cx:76%;--cy:83%">Chicken Ramen <span class="pr">16</span></p>
+        </div>
+      </div>
+      <div class="pn p-written night">
+        <div class="ws">
+          <div class="ws-head"><div><p class="eyebrow">Teriyaki · Don</p></div></div>
+          <ol class="ws-list" data-menu="Teriyaki|Don" data-n="9" data-short="1"></ol>
+          <button class="line-link small" type="button" data-open-menu data-cat="Ramen">All hot dishes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE BAR (4 panels) ================= -->
+    <section class="chap bar night" id="bar" data-chapter="夜|After dark" aria-label="The bar">
+      <i class="edge n top" aria-hidden="true"></i><i class="edge n bot" aria-hidden="true"></i>
+      <div class="waves" aria-hidden="true"><i class="w w1" data-par="1.06"></i><i class="w w2" data-par="1.14"></i><i class="w w3" data-par="1.22"></i></div>
+      <div class="pn p-title">
+        <div class="ttl">
+          <p class="vjp ink-v" aria-hidden="true">夜</p>
+          <div>
+            <p class="eyebrow">Chapter three · The bar</p>
+            <h2 class="ink">Drinks.<br>Sophisticated.</h2>
+            <p class="lede fade">Twelve cocktails, nine sakes from sparkling to nigori, wine, Japanese beer and tea.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pn p-scene">
+        <div class="scene">
+          <span class="lantern l3" aria-hidden="true"><i class="glow"></i><svg><use href="#chochin"/></svg></span>
+          <div class="board urushi" style="--x:50%;--y:64%;--w:96%">
+            <img class="wood" src="img/urushi-tray.webp" alt="">
+            <img class="food" src="img/c4-dragon-fire.webp" alt="Dragon Fire cocktail" style="--fx:30%;--fw:34%;--fb:58%">
+            <img class="food" src="img/c4-lychee-martini.webp" alt="Lychee Martini" style="--fx:70%;--fw:30%;--fb:58%">
+          </div>
+          <p class="cap" style="--cx:30%;--cy:78%">Dragon Fire <span class="pr">14</span></p>
+          <p class="cap" style="--cx:70%;--cy:78%">Lychee Martini <span class="pr">14</span></p>
+        </div>
+      </div>
+      <div class="pn p-kk"><div class="kk"><i class="cord"></i><i class="rodt"></i><div class="silk"></div><div class="ppr" data-menu="Cocktails" data-n="12"><h3>カクテル · Cocktails</h3><ol></ol></div><i class="rodb"></i></div></div>
+      <div class="pn p-kk sake">
+        <div class="bottles"><img src="img/c4-sake-yokikana.webp" alt="Yokikana Master's Touch sake"><img src="img/c4-sake-nagurayama.webp" alt="Nagurayama Snow White sake"></div>
+        <div class="kk"><i class="cord"></i><i class="rodt"></i><div class="silk"></div><div class="ppr" data-menu="Sake" data-n="9"><h3>お酒 · Sake <small>glass | bottle</small></h3><ol></ol></div><i class="rodb"></i></div>
+      </div>
+    </section>
+
+    <!-- ================= LOCATIONS (4 panels) ================= -->
+    <section class="chap visit night" id="visit" data-chapter="店舗|Find your Samurai" aria-label="Locations">
+      <i class="edge n top" aria-hidden="true"></i><i class="edge n bot" aria-hidden="true"></i>
+      <div class="pn p-title">
+        <div class="ttl">
+          <p class="vjp ink-v" aria-hidden="true">店舗</p>
+          <div>
+            <p class="eyebrow">Five kitchens across North Jersey</p>
+            <h2 class="ink">Find your<br>Samurai.</h2>
+            <p class="lede fade">Choose a seal on the map, or a name from the list, for the address, hours, directions and ordering.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pn pn2 p-map">
+        <figure class="map-frame">
+          <div class="map" id="map">
+            <img src="img/map-illustration.webp" width="1254" height="1254" alt="Illustrated woodblock-style map of North Jersey and the Hudson, showing the five Samurai Sushi kitchens">
+            <div class="map-title" aria-hidden="true"><p class="mt-en">North Jersey</p><p class="mt-sub">Five Samurai Sushi kitchens, from Newark to the Hudson</p></div>
+            <p class="map-cart" aria-hidden="true">店舗案内</p>
+            <div class="markers"></div>
+          </div>
+        </figure>
+      </div>
+      <div class="pn p-loc">
+        <div class="loc-wrap">
+          <ul class="loc-list" role="tablist" aria-label="Locations"></ul>
+          <div class="loc-card" id="loc-card" role="tabpanel" aria-live="polite"></div>
+          <p class="fine">Concept site prepared for Samurai Sushi, December 2026. Prices from the Newark menu. Art: Ogata Kōrin and Utagawa Hiroshige (public domain); map illustrated for this concept; photographs from Samurai's own menus.</p>
+        </div>
+      </div>
+    </section>
+
+   </div>
+   <i class="curl l" aria-hidden="true"></i><i class="curl r" aria-hidden="true"></i>
+  </div>
+ </div>
+</main>
+
+<!-- ============ menu scroll (overlay) ============ -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-h" hidden>
+  <div class="menu-paper">
+    <header class="menu-head">
+      <h2 id="menu-h"><span class="jp" aria-hidden="true">お品書き</span> The menu</h2>
+      <input class="menu-search" type="search" placeholder="Search the menu" aria-label="Search the menu">
+      <button class="menu-close" type="button" aria-label="Close the menu">Close</button>
+    </header>
+    <nav class="menu-tabs" aria-label="Menu sections"></nav>
+    <div class="menu-body" tabindex="-1"></div>
+  </div>
+  <div class="menu-rod" aria-hidden="true"></div>
+</div>
+
+<canvas id="ink" class="ink-canvas" aria-hidden="true"></canvas>
+
+<script src="js/menu-data.js"></script>
+<script src="js/map-data.js"></script>
+<script src="js/roller.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
